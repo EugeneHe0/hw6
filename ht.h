@@ -102,9 +102,13 @@ public:
     // To be completed
     HASH_INDEX_T next() 
     {
+      if(this->numProbes_ >= this->m_) return this->npos;
 
+      HASH_INDEX_T loc = (this->start_ + this->numProbes_ * this->dhstep_) % this->m_;
 
+      this->numProbes_++;
 
+      return loc;
     }
 };
 
